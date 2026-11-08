@@ -1,6 +1,10 @@
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .DS_Store
-.idea
+.idea/
+.ipynb_checkpoints/
+
+# Generated model-ready datasets
 data/processed/
