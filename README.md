@@ -5,8 +5,8 @@ This repository contains work for the CM2604 Machine Learning individual coursew
 ## Current project status
 
 - **Initial data checks:** dataset dimensions and preview, data types, missing and blank values, duplicate rows, numeric summaries, and churn counts.
-- **Exploratory data analysis:** dataset and feature overview, churn class balance, numeric distributions and comparisons by churn, numeric correlations, churn rates across customer categories, and tenure versus monthly charges. The notebook records key observations and links its source-data quality context to the initial checks notebook.
-- **Preprocessing:** creates a stratified train/test split, excludes `customerID`, converts blank `TotalCharges` entries to missing values, imputes missing feature values, one-hot encodes categorical variables, and scales numeric features. Preprocessing steps are fitted on training data and then applied to the test data.
+- **Exploratory data analysis:** dataset and feature overview, investigation of the blank `TotalCharges` values, churn class balance, numeric distributions and comparisons by churn, skewness and outliers, correlations among continuous features, churn rates across contract, billing, demographic, and service categories, and tenure versus monthly charges. The notebook records key observations and links its source-data quality context to the initial checks notebook.
+- **Preprocessing:** fills the blank `TotalCharges` entries with 0 (they all belong to zero-tenure customers), excludes `customerID`, creates a stratified train/test split, and reports the class balance and balanced class weights. It defines a preprocessor that one-hot encodes categorical variables, scales continuous features, and passes `SeniorCitizen` through unchanged. The preprocessor is left unfitted so each model can fit it inside a `Pipeline`, which avoids data leakage during cross-validation.
 - **Next coursework work:** implement and tune KNN, logistic regression, and random forest classifiers; compare their performance with appropriate evaluation metrics; and document methodology, results, AI ethics, post-deployment strategies, limitations, and future enhancements in the report.
 
 ## Dataset
@@ -25,8 +25,8 @@ The expected source CSV is `data/telco-customer-churn/WA_Fn-UseC_-Telco-Customer
 Run the notebooks from top to bottom, in this order, using Jupyter from the repository root or the `notebooks/` directory:
 
 1. [`notebooks/initial_data_checks.ipynb`](notebooks/initial_data_checks.ipynb) — inspect the original data and record basic quality checks. It does not clean or transform the data.
-2. [`notebooks/eda.ipynb`](notebooks/eda.ipynb) — analyze and visualize churn patterns using the original data. Blank `TotalCharges` entries are converted to missing values in memory for numeric analysis; the source CSV remains unchanged.
-3. [`notebooks/preprocessing.ipynb`](notebooks/preprocessing.ipynb) — prepare model-ready train and test splits. This notebook saves `data/processed/train_prepared.csv` and `data/processed/test_prepared.csv`, with the binary `Churn` target as the final column in each file.
+2. [`notebooks/eda.ipynb`](notebooks/eda.ipynb) — analyze and visualize churn patterns using the original data. Blank `TotalCharges` entries are filled with 0 in memory after checking that they all belong to zero-tenure customers; the source CSV remains unchanged.
+3. [`notebooks/preprocessing.ipynb`](notebooks/preprocessing.ipynb) — clean the data and create the train and test splits. This notebook saves the cleaned, untransformed splits to `data/processed/train.csv` and `data/processed/test.csv`, with the binary `Churn` target as the final column in each file. Modelling notebooks load the same splits and the unfitted `preprocessor` with `%run preprocessing.ipynb`; encoding and scaling are applied inside each model pipeline.
 
 Rerun preprocessing if the source data, split, or preprocessing choices change. The generated `data/processed/` files are ignored by Git and can be recreated by running the preprocessing notebook.
 
