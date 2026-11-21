@@ -38,6 +38,19 @@ Run the notebooks from top to bottom, in this order, using Jupyter from the repo
 
 Rerun preprocessing if the source data, split, or preprocessing choices change. The generated `data/processed/` files are ignored by Git and can be recreated by running the preprocessing notebook.
 
+In VS Code, open the repository root folder. The included `.vscode/settings.json` makes the project's `.venv` the default Python, so notebooks connect to it without selecting a kernel each time.
+
+## Notebooks in Git
+
+Notebooks are committed without outputs or kernel metadata, so committed changes only show code and text edits. This uses [nbstripout](https://github.com/kynan/nbstripout), which `.gitattributes` applies to every `.ipynb` file. Set it up once in each clone:
+
+```bash
+.venv/bin/python -m nbstripout --install
+git config filter.nbstripout.extrakeys "metadata.kernelspec metadata.language_info"
+```
+
+The second command also strips the saved kernel name and Python version, which change whenever a notebook is run with a different but equivalent kernel (for example `.venv` instead of `telco-churn`).
+
 ## Dependencies
 
 The packages listed in [`requirements.txt`](requirements.txt) support dataset download, data analysis, visualization, preprocessing and modelling with scikit-learn, and oversampling with imbalanced-learn.
