@@ -31,10 +31,10 @@ The expected source CSV is `data/telco-customer-churn/WA_Fn-UseC_-Telco-Customer
 
 Run the notebooks from top to bottom, in this order, using Jupyter from the repository root or the `notebooks/` directory:
 
-1. [`notebooks/initial_data_checks.ipynb`](notebooks/initial_data_checks.ipynb) — inspect the original data and record basic quality checks. It does not clean or transform the data.
-2. [`notebooks/eda.ipynb`](notebooks/eda.ipynb) — analyze and visualize churn patterns using the original data. Blank `TotalCharges` entries are filled with 0 in memory after checking that they all belong to zero-tenure customers; the source CSV remains unchanged.
-3. [`notebooks/preprocessing.ipynb`](notebooks/preprocessing.ipynb) — clean the data and create the train and test splits. This notebook saves the cleaned, untransformed splits to `data/processed/train.csv` and `data/processed/test.csv`, with the binary `Churn` target as the final column in each file. Modelling notebooks load the same splits and the unfitted `preprocessor` with `%run preprocessing.ipynb`; encoding and scaling are applied inside each model pipeline.
-4. [`notebooks/modelling.ipynb`](notebooks/modelling.ipynb) — train, tune, and compare the three classifiers. It loads the data with `%run preprocessing.ipynb`. The grid search takes a few minutes.
+1. [`notebooks/01_initial_data_checks.ipynb`](notebooks/01_initial_data_checks.ipynb) — inspect the original data and record basic quality checks. It does not clean or transform the data.
+2. [`notebooks/02_eda.ipynb`](notebooks/02_eda.ipynb) — analyze and visualize churn patterns using the original data. Blank `TotalCharges` entries are filled with 0 in memory after checking that they all belong to zero-tenure customers; the source CSV remains unchanged.
+3. [`notebooks/03_preprocessing.ipynb`](notebooks/03_preprocessing.ipynb) — clean the data and create the train and test splits. This notebook saves the cleaned, untransformed splits to `data/processed/train.csv` and `data/processed/test.csv`, with the binary `Churn` target as the final column in each file. Modelling notebooks load the same splits and the unfitted `preprocessor` with `%run 03_preprocessing.ipynb`; encoding and scaling are applied inside each model pipeline.
+4. [`notebooks/04_modelling.ipynb`](notebooks/04_modelling.ipynb) — train, tune, and compare the three classifiers. It loads the data with `%run 03_preprocessing.ipynb`. The grid search takes a few minutes.
 
 Rerun preprocessing if the source data, split, or preprocessing choices change. The generated `data/processed/` files are ignored by Git and can be recreated by running the preprocessing notebook.
 
