@@ -24,8 +24,8 @@ Run them in order, from top to bottom:
 ## Approach
 
 - **Preprocessing:** the 11 blank `TotalCharges` values are filled with 0, because they all belong to customers with zero tenure. Categorical columns are one-hot encoded and numeric columns are scaled, inside a pipeline so that no information leaks during cross-validation.
-- **Class imbalance:** only 26.5% of customers churn. The baselines use no imbalance handling. The tuned models add it: Logistic Regression and Random Forest use balanced class weights, and KNN uses random oversampling on the training data only.
-- **Tuning:** grid search with stratified 5-fold cross-validation, selecting the model with the best F1 score for the churn class.
+- **Class imbalance:** only 26.5% of customers churn. The baselines use no imbalance handling. The tuned models add it: Logistic Regression and Random Forest tune `class_weight` (the search picked class weighting for both), and KNN uses random oversampling on the training data only.
+- **Tuning:** stratified 5-fold cross-validation with a full grid search for KNN and Logistic Regression, and a randomized search (30 combinations from the grid) for Random Forest to save time, selecting the model with the best F1 score for the churn class.
 - **Evaluation:** accuracy, precision, recall, F1 and ROC-AUC on the held-out test set, plus confusion matrices and ROC curves.
 
 ## Results
@@ -34,12 +34,12 @@ Run them in order, from top to bottom:
 |---|---|---|---|
 | KNN | Baseline | 0.551 | 0.784 |
 | KNN | Tuned | 0.597 | 0.829 |
-| Logistic Regression | Baseline | 0.606 | 0.842 |
+| Logistic Regression | Baseline | 0.606 | **0.842** |
 | Logistic Regression | Tuned | 0.617 | 0.841 |
 | Random Forest | Baseline | 0.541 | 0.822 |
-| Random Forest | Tuned | **0.626** | **0.843** |
+| Random Forest | Tuned | **0.634** | **0.842** |
 
-The tuned Random Forest performed best, closely followed by Logistic Regression.
+The tuned Random Forest had the best F1, closely followed by Logistic Regression.
 
 ## Notebooks in Git
 
